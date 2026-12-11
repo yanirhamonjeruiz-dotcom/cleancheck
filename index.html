@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambipar CleanCheck – Registro de limpieza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <p class="marca">Ambipar CleanCheck</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="bano">
+      <h1 id="bano-id">Baño</h1>
+      <p id="bano-lugar">Escanea el QR del baño para comenzar.</p>
+    </section>
+
+    <section class="paso">
+      <h2>1. Confirma tu ubicación</h2>
+      <p class="ayuda">Validamos que estás junto al baño.</p>
+      <button type="button" id="btn-gps" class="boton boton-secundario">Obtener ubicación</button>
+      <p class="estado" id="estado-gps">Ubicación pendiente</p>
+    </section>
+
+    <section class="paso">
+      <h2>2. Marca lo que realizaste</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox" name="tarea" value="Vaciado del estanque"> Vaciado del estanque</label></li>
+        <li><label><input type="checkbox" name="tarea" value="Lavado de superficies"> Lavado de superficies</label></li>
+        <li><label><input type="checkbox" name="tarea" value="Reposición de insumos"> Reposición de papel e insumos</label></li>
+        <li><label><input type="checkbox" name="tarea" value="Desinfección final"> Desinfección final</label></li>
+      </ul>
+      <button type="button" id="btn-sin-limpieza" class="boton boton-secundario">No pude realizar la limpieza</button>
+    </section>
+
+    <section class="paso">
+      <h2>3. Toma una foto de respaldo</h2>
+      <label class="boton boton-secundario" for="foto">Abrir cámara</label>
+      <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+      <img id="vista-previa" class="vista-previa" alt="Foto de respaldo" hidden>
+      <p class="estado" id="estado-foto">Sin foto</p>
+    </section>
+
+    <button type="button" id="btn-registrar" class="boton boton-principal">Registrar limpieza</button>
+    <p id="mensaje" class="mensaje" role="status" hidden></p>
+  </main>
+
+  <!-- VENTANA: NO SE PUDO REALIZAR LA LIMPIEZA -->
+  <dialog id="dialogo-incidencia">
+    <div class="contenido-dialogo">
+      <h2>¿Qué ocurrió?</h2>
+      <ul class="checklist">
+        <li><label><input type="radio" name="motivo" value="Lugar cerrado o sin acceso"> Lugar cerrado o sin acceso</label></li>
+        <li><label><input type="radio" name="motivo" value="El baño no está en el lugar"> El baño no está en el lugar (lo movieron o retiraron)</label></li>
+        <li><label><input type="radio" name="motivo" value="Acceso bloqueado por vehículo, maquinaria u obstáculo"> Acceso bloqueado (vehículo, maquinaria u obstáculo)</label></li>
+        <li><label><input type="radio" name="motivo" value="Condiciones inseguras (clima, derrame o riesgo)"> Condiciones inseguras (clima, derrame o riesgo)</label></li>
+        <li><label><input type="radio" name="motivo" value="Baño dañado o inutilizable"> Baño dañado o inutilizable</label></li>
+        <li><label><input type="radio" name="motivo" value="Otro motivo"> Otro motivo</label></li>
+      </ul>
+      <label class="campo">Detalle (obligatorio si es otro motivo)
+        <input type="text" id="detalle" maxlength="120">
+      </label>
+
+      <h2>Foto de respaldo</h2>
+      <p class="ayuda">Fotografía la puerta cerrada o el espacio donde debería estar el baño.</p>
+      <label class="boton boton-secundario" for="foto-inc">Abrir cámara</label>
+      <input type="file" id="foto-inc" accept="image/*" capture="environment" hidden>
+      <img id="vista-previa-inc" class="vista-previa" alt="Foto del lugar" hidden>
+      <p class="estado" id="estado-foto-inc">Sin foto</p>
+
+      <p id="msg-inc" class="mensaje error" role="alert" hidden></p>
+      <div class="acciones">
+        <button type="button" id="btn-cancelar-inc" class="boton boton-secundario">Cancelar</button>
+        <button type="button" id="btn-registrar-inc" class="boton boton-principal">Registrar visita</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="datos.js"></script>
+  <script src="operador.js"></script>
+</body>
+</html>

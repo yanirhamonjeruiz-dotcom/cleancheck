@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambipar CleanCheck – Acceso supervisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <p class="marca">Ambipar CleanCheck</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="bano">
+      <h1>Acceso supervisor</h1>
+      <p>Ingresa con tu usuario y contraseña.</p>
+    </section>
+
+    <section class="paso">
+      <form id="form-login" class="login">
+        <label>Usuario
+          <input type="text" id="usuario" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="clave" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="boton boton-principal">Ingresar</button>
+      </form>
+      <p id="msg-login" class="mensaje error" role="alert" hidden>Usuario o contraseña incorrectos.</p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    if (haySesion()) location.replace("admin.html");
+
+    document.getElementById("form-login").addEventListener("submit", e => {
+      e.preventDefault();
+      const ok = iniciarSesion(
+        document.getElementById("usuario").value.trim(),
+        document.getElementById("clave").value
+      );
+      if (ok) location.href = "admin.html";
+      else document.getElementById("msg-login").hidden = false;
+    });
+  </script>
+</body>
+</html>

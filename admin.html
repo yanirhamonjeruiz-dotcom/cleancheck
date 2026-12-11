@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambipar CleanCheck – Panel del supervisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
+  <script>exigirSesion();</script>
+</head>
+<body>
+  <header class="encabezado">
+    <p class="marca">Ambipar CleanCheck · Supervisor</p>
+    <button type="button" class="enlace-admin" onclick="cerrarSesion()">Cerrar sesión</button>
+  </header>
+
+  <main class="contenedor contenedor-ancho">
+
+    <section class="indicadores" aria-label="Indicadores de hoy">
+      <div class="indicador"><span id="kpi-total" class="cifra">0</span><span>Baños registrados</span></div>
+      <div class="indicador"><span id="kpi-hoy" class="cifra">0</span><span>Limpiados hoy</span></div>
+      <div class="indicador"><span id="kpi-incidencias" class="cifra">0</span><span>Visitas sin limpieza hoy</span></div>
+      <div class="indicador"><span id="kpi-cobertura" class="cifra">0%</span><span>Cobertura digital</span></div>
+    </section>
+
+    <section class="paso">
+      <h2>Agregar baño</h2>
+      <form id="form-bano" class="formulario formulario-bano">
+        <label>Código del baño
+          <input type="text" id="nuevo-id" required maxlength="20" placeholder="BQ-0300">
+        </label>
+        <label>Ubicación
+          <input type="text" id="nuevo-lugar" required maxlength="80" placeholder="Obra, sector o dirección">
+        </label>
+        <button type="submit" class="boton boton-principal">Agregar baño</button>
+      </form>
+      <p id="msg-form" class="mensaje" role="status" hidden></p>
+    </section>
+
+    <section class="paso">
+      <h2>Baños</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Código</th><th>Ubicación</th><th>Última visita</th><th>QR</th></tr></thead>
+          <tbody id="tabla-banos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="paso">
+      <h2>Registros de limpieza</h2>
+      <p class="ayuda">Haz clic en un registro para ver su detalle completo.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Fecha</th><th>Baño</th><th>Resultado</th><th>Ubicación</th><th>Detalle</th></tr></thead>
+          <tbody id="tabla-registros"></tbody>
+        </table>
+      </div>
+      <button type="button" id="btn-informe" class="boton boton-secundario">Ver informe</button>
+    </section>
+  </main>
+
+  <!-- VENTANA: QR del baño -->
+  <dialog id="dialogo-qr">
+    <h2 id="qr-titulo"></h2>
+    <div id="qr-imagen" class="qr-imagen"></div>
+    <p class="ayuda">Imprime este QR y pégalo en el baño. Ya incluye el código y la ubicación.</p>
+    <p id="qr-enlace" class="ayuda"></p>
+    <div class="acciones">
+      <button type="button" id="qr-imprimir" class="boton boton-secundario">Imprimir</button>
+      <button type="button" id="qr-descargar" class="boton boton-secundario">Descargar imagen</button>
+      <button type="button" id="qr-cerrar" class="boton boton-principal">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- VENTANA: detalle de un registro -->
+  <dialog id="dialogo-detalle">
+    <div id="detalle-contenido"></div>
+    <div class="acciones">
+      <button type="button" id="detalle-cerrar" class="boton boton-principal">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- VENTANA: informe (vista previa antes de descargar) -->
+  <dialog id="dialogo-informe">
+    <div class="informe">
+      <header class="informe-cabecera">
+        <p class="informe-marca">Ambipar CleanCheck</p>
+        <h2>Informe de limpiezas</h2>
+        <p id="informe-fecha" class="ayuda"></p>
+      </header>
+
+      <div id="informe-resumen" class="informe-resumen"></div>
+
+      <div class="tabla-informe-caja">
+        <table class="tabla-informe">
+          <thead>
+            <tr><th>Fecha</th><th>Baño</th><th>Ubicación</th><th>Operador</th><th>Resultado</th><th>Detalle</th></tr>
+          </thead>
+          <tbody id="informe-cuerpo"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="acciones">
+      <button type="button" id="informe-descargar" class="boton boton-principal">Descargar CSV</button>
+      <button type="button" id="informe-imprimir" class="boton boton-secundario">Imprimir</button>
+      <button type="button" id="informe-cerrar" class="boton boton-secundario">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="datos.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
